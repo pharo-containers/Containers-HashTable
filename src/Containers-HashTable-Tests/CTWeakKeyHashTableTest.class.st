@@ -1,21 +1,23 @@
 Class {
-	#name : #CTWeakKeyHashTableTest,
-	#superclass : #TestCase,
+	#name : 'CTWeakKeyHashTableTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'table',
 		'testsize'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTWeakKeyHashTableTest >> setUp [
 	super setUp.
 	table := CTWeakKeyHashTable new.
 	testsize := 100.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddAll [
 	"(self run: #testAddAll)"
 	
@@ -33,7 +35,7 @@ CTWeakKeyHashTableTest >> testAddAll [
 	self assert: (table at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddAssoc [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -42,7 +44,7 @@ CTWeakKeyHashTableTest >> testAddAssoc [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddCopy [
 	| table2 |
 	0 to: testsize do: [ :each |
@@ -53,7 +55,7 @@ CTWeakKeyHashTableTest >> testAddCopy [
 	self deny: (table includesKey: testsize + 1).
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddInteger [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -62,14 +64,14 @@ CTWeakKeyHashTableTest >> testAddInteger [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddNil [
 	self deny: (table includesKey: nil).
 	self should: [ table at: nil put: 'nil' ] raise: Error.
 	self deny: (table includesKey: nil) = 'nil'.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testAddString [
 	| keys |
 	keys := (0 to: testsize) collect: [ :each | each asString ].
@@ -81,7 +83,7 @@ CTWeakKeyHashTableTest >> testAddString [
 		self assert: (table at: each ) = each asNumber ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testComma [
 	"(self run: #testComma)"
 	
@@ -99,7 +101,7 @@ CTWeakKeyHashTableTest >> testComma [
 	self assert: (table2 at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testEqualsDictionary [
 	| dictionary |
 	dictionary := Dictionary new.
@@ -110,7 +112,7 @@ CTWeakKeyHashTableTest >> testEqualsDictionary [
 	self assert: table = dictionary
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testEqualsTransitive [
 	| table2 |
 	table2 := table species new.
@@ -122,7 +124,7 @@ CTWeakKeyHashTableTest >> testEqualsTransitive [
 	self assert: table2 = table
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testKeys [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -131,7 +133,7 @@ CTWeakKeyHashTableTest >> testKeys [
 	self assert: table keys asArray sort = (1 to: 100) asArray
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testKeysAndValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -144,7 +146,7 @@ CTWeakKeyHashTableTest >> testKeysAndValuesDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testKeysDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -156,7 +158,7 @@ CTWeakKeyHashTableTest >> testKeysDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testRemoveInteger [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -171,7 +173,7 @@ CTWeakKeyHashTableTest >> testRemoveInteger [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testRemoveString [
 	| keys |
 	keys := (0 to: testsize) collect: [ :each | each asString ].
@@ -188,7 +190,7 @@ CTWeakKeyHashTableTest >> testRemoveString [
 		self assert: (table at: each asString) = each ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testSize [
 	| keys |
 	keys := (1 to: testsize) collect: [ :each | each asString ].
@@ -209,7 +211,7 @@ CTWeakKeyHashTableTest >> testSize [
 	self assert: table size = 0.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testValues [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection collect: [ :each | each asString ].
@@ -218,7 +220,7 @@ CTWeakKeyHashTableTest >> testValues [
 	self assert: ((table values collect: [ :each | each asNumber ]) asArray sort = (1 to: 100) asArray)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -230,7 +232,7 @@ CTWeakKeyHashTableTest >> testValuesDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyHashTableTest >> testWeakInstance [
 	| createBlock string |
 	createBlock := [(String new: 3)

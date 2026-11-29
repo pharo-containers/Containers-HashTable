@@ -1,19 +1,21 @@
 Class {
-	#name : #CTIdentityHashSetTest,
-	#superclass : #TestCase,
+	#name : 'CTIdentityHashSetTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'set'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTIdentityHashSetTest >> setUp [
 	super setUp.
 	set := CTIdentityHashSet new
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashSetTest >> testSameHash [
 
 	| string1 string2 |

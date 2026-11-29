@@ -1,21 +1,23 @@
 Class {
-	#name : #CTWeakKeyIdentityHashTableTest,
-	#superclass : #TestCase,
+	#name : 'CTWeakKeyIdentityHashTableTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'table',
 		'testsize'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTWeakKeyIdentityHashTableTest >> setUp [
 	super setUp.
 	table := CTWeakKeyIdentityHashTable new.
 	testsize := 100.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddAll [
 	"(self run: #testAddAll)"
 	
@@ -33,7 +35,7 @@ CTWeakKeyIdentityHashTableTest >> testAddAll [
 	self assert: (table at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddAndModifyString [
 	| key value |
 	key := String newFrom: 'testme!'.
@@ -47,7 +49,7 @@ CTWeakKeyIdentityHashTableTest >> testAddAndModifyString [
 	self assert: (table at: key) = value
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddAssoc [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -56,7 +58,7 @@ CTWeakKeyIdentityHashTableTest >> testAddAssoc [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddCopy [
 	| table2 |
 	0 to: testsize do: [ :each |
@@ -67,7 +69,7 @@ CTWeakKeyIdentityHashTableTest >> testAddCopy [
 	self deny: (table includesKey: testsize + 1).
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddEqualStrings [
 	| key1 key2 value1 value2 |
 	key1 := String newFrom: 'testme!'.
@@ -85,7 +87,7 @@ CTWeakKeyIdentityHashTableTest >> testAddEqualStrings [
 	self assert: (table at: key2) = value2.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddEqualStrings2 [
 	| firstKeys secondsKeys |
 	firstKeys := (1 to: testsize) collect: [ :each | each asString].
@@ -104,7 +106,7 @@ CTWeakKeyIdentityHashTableTest >> testAddEqualStrings2 [
 		self assert: (table at: each) = each asNumber negated ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddInteger [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -113,7 +115,7 @@ CTWeakKeyIdentityHashTableTest >> testAddInteger [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddString [
 	| keys |
 	keys := (0 to: testsize) collect: [ :each | each asString ].
@@ -124,7 +126,7 @@ CTWeakKeyIdentityHashTableTest >> testAddString [
 		self assert: (table at: each ) = each asNumber ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testAddSymbol [
 	| keys |
 	keys := (0 to: testsize) collect: [ :each | each asString asSymbol ].
@@ -135,7 +137,7 @@ CTWeakKeyIdentityHashTableTest >> testAddSymbol [
 		self assert: (table at: each) = each asNumber ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testComma [
 	"(self run: #testComma)"
 	
@@ -153,7 +155,7 @@ CTWeakKeyIdentityHashTableTest >> testComma [
 	self assert: (table2 at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testEqualsDictionary [
 	| dictionary |
 	dictionary := Dictionary new.
@@ -164,7 +166,7 @@ CTWeakKeyIdentityHashTableTest >> testEqualsDictionary [
 	self assert: table = dictionary
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testEqualsTransitive [
 	| table2 |
 	table2 := table species new.
@@ -176,7 +178,7 @@ CTWeakKeyIdentityHashTableTest >> testEqualsTransitive [
 	self assert: table2 = table
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testKeys [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection collect: [ :each | each asString ].
@@ -186,7 +188,7 @@ CTWeakKeyIdentityHashTableTest >> testKeys [
 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testKeysAndValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection collect: [ :each | each asString ].
@@ -199,7 +201,7 @@ CTWeakKeyIdentityHashTableTest >> testKeysAndValuesDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testKeysDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection collect: [ :each | each asString ].
@@ -211,7 +213,7 @@ CTWeakKeyIdentityHashTableTest >> testKeysDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testRemoveString [
 	| key keys |
 	keys := (0 to: testsize) collect: [ :each | each asString ].
@@ -230,7 +232,7 @@ CTWeakKeyIdentityHashTableTest >> testRemoveString [
 		self assert: (table at: key) = each asNumber ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testRemoveSymbol [
 	| key keys |
 	keys := (0 to: testsize) collect: [ :each | each asString asSymbol ].	
@@ -249,7 +251,7 @@ CTWeakKeyIdentityHashTableTest >> testRemoveSymbol [
 		self assert: (table at: key) = each asNumber ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testValues [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection collect: [ :each | each asString ].
@@ -258,7 +260,7 @@ CTWeakKeyIdentityHashTableTest >> testValues [
 	self assert: ((table values collect: [ :each | each asNumber ]) asArray sort = (10 to: 1000 by: 10) asArray)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -270,7 +272,7 @@ CTWeakKeyIdentityHashTableTest >> testValuesDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakKeyIdentityHashTableTest >> testWeakInstance [
 	| createBlock string1 string2 |
 	createBlock := [(String new: 3)

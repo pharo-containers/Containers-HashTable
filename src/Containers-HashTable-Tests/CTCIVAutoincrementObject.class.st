@@ -1,22 +1,24 @@
 Class {
-	#name : #CTCIVAutoincrementObject,
-	#superclass : #Object,
+	#name : 'CTCIVAutoincrementObject',
+	#superclass : 'Object',
 	#instVars : [
 		'hash'
 	],
 	#classInstVars : [
 		'nextHash'
 	],
-	#category : #'Containers-HashTable-Tests-ObjectTester'
+	#category : 'Containers-HashTable-Tests-ObjectTester',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'ObjectTester'
 }
 
-{ #category : #'class initialization' }
+{ #category : 'class initialization' }
 CTCIVAutoincrementObject class >> initialize [
 	"self initialize"
 	nextHash := 0
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTCIVAutoincrementObject class >> new [
 	nextHash = SmallInteger maxVal ifTrue: [
 		nextHash := 0 ].
@@ -26,12 +28,12 @@ CTCIVAutoincrementObject class >> new [
 		yourself
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 CTCIVAutoincrementObject >> hash [
 	^hash
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTCIVAutoincrementObject >> hash: anObject [
 	hash := anObject
 ]
