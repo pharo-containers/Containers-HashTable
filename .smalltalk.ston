@@ -2,7 +2,7 @@ SmalltalkCISpec {
   #loading : [
     SCIMetacelloLoadSpec {
       #baseline : 'ContainersHashTable',
-      #directory : '',
+      #directory : 'src',
       #platforms : [ #pharo ]
     }
   ],

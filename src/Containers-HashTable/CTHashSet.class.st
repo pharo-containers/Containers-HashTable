@@ -17,7 +17,8 @@ CTHashSet >> = aSet [
 { #category : #adding }
 CTHashSet >> add: newObject [
 	newObject ifNil: [self error: 'Sets cannot meaningfully contain nil as an element'].
-	^self at: newObject put: true
+	self at: newObject put: true.
+	^ newObject
 ]
 
 { #category : #adding }
@@ -48,9 +49,8 @@ CTHashSet >> collect: aBlock [
 
 { #category : #enumerating }
 CTHashSet >> do: aBlock [
-	"self keysDo: aBlock"
-	self keysAndValuesDo: [ :key :value |
-		aBlock value: key ]
+	
+	self keysAndValuesDo: [ :key :value | aBlock value: key ]
 ]
 
 { #category : #testing }
@@ -65,7 +65,7 @@ CTHashSet >> occurrencesOf: anObject [
 
 { #category : #printing }
 CTHashSet >> printOn: aStream [ 
-	"printNameOn:"
+
 	| title |
 	title := self class name.
 	aStream
