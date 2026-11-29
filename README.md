@@ -13,7 +13,7 @@ can only load the collection they need without 100 of related collections.
 ```
 Metacello new
   baseline: 'ContainersHashTable';
-  repository: 'github://pharo-containers/Containers-HashTable:v1.0.0/';
+  repository: 'github://pharo-containers/Containers-HashTable:v1.0.1/';
   load.
 ```
 
@@ -22,7 +22,7 @@ Metacello new
 ```
   spec 
     baseline: 'ContainersHashTable' 
-    with: [ spec repository: 'github://pharo-containers/Containers-HashTable:v1.0.0/' ].
+    with: [ spec repository: 'github://pharo-containers/Containers-HashTable:v1.0.1/' ].
   ```
 
 ----
