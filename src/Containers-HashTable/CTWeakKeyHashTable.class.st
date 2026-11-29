@@ -1,16 +1,18 @@
 Class {
-	#name : #CTWeakKeyHashTable,
-	#superclass : #CTHashTable,
-	#category : #'Containers-HashTable-Hash'
+	#name : 'CTWeakKeyHashTable',
+	#superclass : 'CTHashTable',
+	#category : 'Containers-HashTable-Hash',
+	#package : 'Containers-HashTable',
+	#tag : 'Hash'
 }
 
-{ #category : #adding }
+{ #category : 'adding' }
 CTWeakKeyHashTable >> at: aKey put: aValue [
 	aKey ifNil: [self error: 'WeakKeyHashTables cannot meaningfully contain nil as an element'].
 	^super at: aKey put: aValue
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakKeyHashTable >> fixAt: anInteger [
 	"remove all items at an index in the table who's key is garbage collected"
 	| item lastItem |
@@ -36,12 +38,12 @@ CTWeakKeyHashTable >> fixAt: anInteger [
 					self decrementSize ] ].
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakKeyHashTable >> itemClass [
 	^CTWeakKeyTableItem
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakKeyHashTable >> itemFor: aKey atIndex: anInteger [
 	| item |
 	
@@ -56,7 +58,7 @@ CTWeakKeyHashTable >> itemFor: aKey atIndex: anInteger [
 	^nil
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTWeakKeyHashTable >> keysAndValuesDo: aBlock [
 	self table withIndexDo: [ :each :index |
 		| current |
