@@ -1,1 +1,1 @@
-Package { #name : #'Containers-HashTable' }
+Package { #name : 'Containers-HashTable' }

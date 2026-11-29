@@ -1,21 +1,23 @@
 Class {
-	#name : #CTHashTableTest,
-	#superclass : #TestCase,
+	#name : 'CTHashTableTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'table',
 		'testsize'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTHashTableTest >> setUp [
 	super setUp.
 	table := CTHashTable new.
 	testsize := 100.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddAll [
 	"(self run: #testAddAll)"
 	
@@ -33,7 +35,7 @@ CTHashTableTest >> testAddAll [
 	self assert: (table at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddAssoc [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -42,7 +44,7 @@ CTHashTableTest >> testAddAssoc [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddCopy [
 	| table2 |
 	0 to: testsize do: [ :each |
@@ -53,7 +55,7 @@ CTHashTableTest >> testAddCopy [
 	self deny: (table includesKey: testsize + 1).
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddInteger [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -62,7 +64,7 @@ CTHashTableTest >> testAddInteger [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddNil [
 	self deny: (table includesKey: nil).
 	table at: nil put: 'nil'.
@@ -77,7 +79,7 @@ CTHashTableTest >> testAddNil [
 	self deny: (table includesKey: nil).
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAddString [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -86,7 +88,7 @@ CTHashTableTest >> testAddString [
 		self assert: (table at: each asString ) = each ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testAssociactionssDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -99,7 +101,7 @@ CTHashTableTest >> testAssociactionssDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testComma [
 	"(self run: #testComma)"
 	
@@ -117,7 +119,7 @@ CTHashTableTest >> testComma [
 	self assert: (table2 at: #c) = 4.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testEqualsDictionary [
 	| dictionary |
 	dictionary := Dictionary new.
@@ -128,7 +130,7 @@ CTHashTableTest >> testEqualsDictionary [
 	self assert: table = dictionary
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testEqualsTransitive [
 	| table2 |
 	table2 := table species new.
@@ -140,7 +142,7 @@ CTHashTableTest >> testEqualsTransitive [
 	self assert: table2 = table
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testKeys [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -149,7 +151,7 @@ CTHashTableTest >> testKeys [
 	self assert: table keys asArray sort = (1 to: 100) asArray
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testKeysAndValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -162,7 +164,7 @@ CTHashTableTest >> testKeysAndValuesDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testKeysDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -174,7 +176,7 @@ CTHashTableTest >> testKeysDo [
 	self assert: keys isEmpty
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testRemoveFromCopy [
 	| original copy |
 	original := CTHashTable new.
@@ -185,7 +187,7 @@ CTHashTableTest >> testRemoveFromCopy [
 	self assert: (original at: $b) = $b
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testRemoveInteger [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -200,7 +202,7 @@ CTHashTableTest >> testRemoveInteger [
 		self assert: (table at: each) = each asString ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testRemoveString [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -215,7 +217,7 @@ CTHashTableTest >> testRemoveString [
 		self assert: (table at: each asString) = each ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testSize [
 	self assert: table size = 0.
 	
@@ -234,7 +236,7 @@ CTHashTableTest >> testSize [
 	self assert: table size = 0.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testValues [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.
@@ -243,7 +245,7 @@ CTHashTableTest >> testValues [
 	self assert: table values asArray sort = (1 to: 100) asArray
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTableTest >> testValuesDo [
 	| keys |
 	keys := (1 to: 100) asOrderedCollection.

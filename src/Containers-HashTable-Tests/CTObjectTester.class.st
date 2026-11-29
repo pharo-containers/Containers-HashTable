@@ -1,35 +1,37 @@
 Class {
-	#name : #CTObjectTester,
-	#superclass : #Object,
+	#name : 'CTObjectTester',
+	#superclass : 'Object',
 	#instVars : [
 		'instances'
 	],
-	#category : #'Containers-HashTable-Tests-ObjectTester'
+	#category : 'Containers-HashTable-Tests-ObjectTester',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'ObjectTester'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTObjectTester class >> testAll [
 	"self testAll"
 	self new testAll
 ]
 
-{ #category : #'initialize-release' }
+{ #category : 'initialize-release' }
 CTObjectTester >> initialize [
 	super initialize.
 	self instances: 1000000
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTObjectTester >> instances [
 	^instances
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTObjectTester >> instances: anInteger [ 
 	instances := anInteger
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTObjectTester >> test: aClass on: aStream [
 	aStream nextPutAll: aClass name.
 	aStream tab.
@@ -38,7 +40,7 @@ CTObjectTester >> test: aClass on: aStream [
 			aClass new ] ] timeToRun asString
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTObjectTester >> testAll [
 	"self new testAll"
 	
@@ -53,7 +55,7 @@ CTObjectTester >> testAll [
 	Transcript show: 'done' ; cr
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTObjectTester >> testClasses [
 	^Array
 		with: Object

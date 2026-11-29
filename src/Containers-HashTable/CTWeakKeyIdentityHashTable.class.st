@@ -1,15 +1,17 @@
 Class {
-	#name : #CTWeakKeyIdentityHashTable,
-	#superclass : #CTWeakKeyHashTable,
-	#category : #'Containers-HashTable-Hash'
+	#name : 'CTWeakKeyIdentityHashTable',
+	#superclass : 'CTWeakKeyHashTable',
+	#category : 'Containers-HashTable-Hash',
+	#package : 'Containers-HashTable',
+	#tag : 'Hash'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakKeyIdentityHashTable >> hashFor: anObject [
 	^ anObject identityHash
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakKeyIdentityHashTable >> is: anObject sameAs: anotherObject [
 	^ anObject == anotherObject
 ]

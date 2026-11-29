@@ -1,10 +1,12 @@
 Class {
-	#name : #CTWeakHashSet,
-	#superclass : #CTHashSet,
-	#category : #'Containers-HashTable-Hash'
+	#name : 'CTWeakHashSet',
+	#superclass : 'CTHashSet',
+	#category : 'Containers-HashTable-Hash',
+	#package : 'Containers-HashTable',
+	#tag : 'Hash'
 }
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTWeakHashSet >> do: aBlock [
 	self table withIndexDo: [ :each :index |
 		| current |
@@ -17,7 +19,7 @@ CTWeakHashSet >> do: aBlock [
 				current := current next ] ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakHashSet >> fixAt: anInteger [
 	"remove all items at an index in the table who's key is garbage collected"
 	| item lastItem |
@@ -43,12 +45,12 @@ CTWeakHashSet >> fixAt: anInteger [
 					self decrementSize ] ].
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakHashSet >> itemClass [
 	^CTWeakKeyTableItem
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTWeakHashSet >> itemFor: aKey atIndex: anInteger [
 	| item |
 	

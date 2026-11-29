@@ -1,16 +1,18 @@
 Class {
-	#name : #CTHashTable,
-	#superclass : #Collection,
+	#name : 'CTHashTable',
+	#superclass : 'Collection',
 	#instVars : [
 		'table',
 		'loadfactor',
 		'size',
 		'capacity'
 	],
-	#category : #'Containers-HashTable-Hash'
+	#category : 'Containers-HashTable-Hash',
+	#package : 'Containers-HashTable',
+	#tag : 'Hash'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : 'as yet unclassified' }
 CTHashTable class >> asFileSizeString: bytes [
     | units exp |
     units := #(' B'  ' KB' ' MB' ' GB' ' TB' ' PB').
@@ -19,12 +21,12 @@ CTHashTable class >> asFileSizeString: bytes [
         printShowingDecimalPlaces: 1) , (units at: exp + 1)
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTHashTable class >> capacity: aCapacity [
 	^self capacity: aCapacity loadfactor: 0.6
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTHashTable class >> capacity: anInteger loadfactor: aFloat [
 	| size table |
 	size := (anInteger / aFloat) asInteger.
@@ -36,17 +38,17 @@ CTHashTable class >> capacity: anInteger loadfactor: aFloat [
 		yourself.
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTHashTable class >> new [
 	^self capacity: 10
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTHashTable class >> new: anInteger [
 	^self capacity: anInteger
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 CTHashTable >> = aDictionary [
 	"Two dictionaries are equal if
 	 (a) they are the same 'kind' of thing.
@@ -62,13 +64,13 @@ CTHashTable >> = aDictionary [
 	^true
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 CTHashTable >> add: anAssociation [
 	"Add a new entry in the receiver based on the argument. The key of the entry is the key of anAssociation and the value the value of anAssociation."
 	^ self at: anAssociation key put: anAssociation value
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 CTHashTable >> add: anAssociation withOccurrences: anInteger [
 	"Add anAssociation one time to the receiver because it does not make sense to add several time the same key/value to a dictionary."
 	
@@ -77,7 +79,7 @@ CTHashTable >> add: anAssociation withOccurrences: anInteger [
 	^ self add: anAssociation
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 CTHashTable >> addAll: aKeyedCollection [
 	aKeyedCollection == self ifFalse: [
 		aKeyedCollection keysAndValuesDo: [ :key :value |
@@ -85,7 +87,7 @@ CTHashTable >> addAll: aKeyedCollection [
 	^aKeyedCollection
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> addAllOf: anItem to: aTable [
 	| item oldNext |
 	item := anItem.
@@ -96,7 +98,7 @@ CTHashTable >> addAllOf: anItem to: aTable [
 			item := oldNext ].
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> addItem: anItem to: aTable [
 	| index |
 	index := self computeIndexFromHash: anItem keyHash forTable: aTable.
@@ -104,7 +106,7 @@ CTHashTable >> addItem: anItem to: aTable [
 	aTable at: index put: anItem.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> addKey: aKey value: aValue [
 	| item newSize index |
 	newSize := self size + 1.
@@ -116,30 +118,30 @@ CTHashTable >> addKey: aKey value: aValue [
 	self size: newSize.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> associationAt: key [
 	^ self
 		associationAt: key
 		ifAbsent: [ self errorKeyNotFound ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> associationAt: key ifAbsent: aBlock [ 
 	^ key -> (self at: key ifAbsent: [ ^aBlock value ])
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> associationsDo: aBlock [
 	self keysAndValuesDo: [ :key :value |
 		aBlock value: key -> value ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> at: aKey [
 	^self at: aKey ifAbsent: [ self errorKeyNotFound ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> at: aKey ifAbsent: aBlock [
 	| index item |
 	index := self computeIndex: aKey.
@@ -149,7 +151,7 @@ CTHashTable >> at: aKey ifAbsent: aBlock [
 		ifFalse: [ item value ].
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> at: key ifAbsentPut: aBlock [ 
 	"Return the value at the given key. 
 	If key is not included in the receiver store the result 
@@ -163,7 +165,7 @@ CTHashTable >> at: key ifAbsentPut: aBlock [
 				put: aBlock value ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> at: key ifPresent: aBlock [
 	"Lookup the given key in the receiver. If it is present, answer the value of evaluating the given block with the value associated with the key. Otherwise, answer nil."
 
@@ -172,7 +174,7 @@ CTHashTable >> at: key ifPresent: aBlock [
 	^ aBlock value: v
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 CTHashTable >> at: aKey put: aValue [	
 	| index item |
 	index := self computeIndex: aKey.
@@ -183,17 +185,17 @@ CTHashTable >> at: aKey put: aValue [
 	^aValue
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> capacity [
 	^capacity
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> capacity: anObject [
 	capacity := anObject
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> collect: aBlock [ 
 	"Evaluate aBlock with each of my values as the argument.  Collect the
 	resulting values into a collection that is like me. Answer with the new
@@ -204,33 +206,33 @@ CTHashTable >> collect: aBlock [
 	^ newCollection
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> computeIndex: anObject [
 	^ self computeIndexFromHash: (self hashFor: anObject) forTable: self table.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> computeIndexFromHash: aHash forTable: aTable [
 	^ (aHash \\ aTable size) + 1.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> computeNewSize: minimum [
 	^minimum max: (self table size * 2) + 1.
 	
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> decrementSize [
 	self size: self size - 1
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> do: aBlock [
 	self valuesDo: aBlock
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> ensureCapacity: anInteger [
 	"Returns if the table had to grow"
 	
@@ -241,12 +243,12 @@ CTHashTable >> ensureCapacity: anInteger [
 		ifFalse: [ ^false ].
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> errorKeyNotFound [
 	self error: 'key not found'
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> growTo: anInteger [	
 	| array |
 	anInteger <= self table size ifTrue: [ self error: 'oops' ].
@@ -257,35 +259,35 @@ CTHashTable >> growTo: anInteger [
 	self capacity: (anInteger * self loadfactor) asInteger
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> hashFor: anObject [
 	^ anObject hash
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashTable >> includesKey: aKey [
 
 	self at: aKey ifAbsent: [ ^false ].
 	^true.
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 CTHashTable >> initialize [
 	super initialize.
 	self size: 0.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> is: anObject sameAs: anotherObject [
 	^ anObject = anotherObject
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> itemClass [
 	^CTTableItem
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> itemFor: aKey atIndex: anInteger [
 	| item |
 	item := self table at: anInteger.
@@ -294,7 +296,7 @@ CTHashTable >> itemFor: aKey atIndex: anInteger [
 	^item
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> keys [
 	"Answer a Collection containing the receiver's values."
 	
@@ -304,7 +306,7 @@ CTHashTable >> keys [
 	^ out contents
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> keysAndValuesDo: aBlock [
 	self table do: [ :each |
 		| current |
@@ -314,13 +316,13 @@ CTHashTable >> keysAndValuesDo: aBlock [
 			current := current next ] ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> keysDo: aBlock [
 	self keysAndValuesDo: [ :key :value |
 		aBlock value: key ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> keysSortedSafely [
 	"Answer a SortedCollection containing the receiver's keys."
 	| sortedKeys |
@@ -333,25 +335,25 @@ CTHashTable >> keysSortedSafely [
 	^ sortedKeys
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> loadfactor [
 	^loadfactor
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> loadfactor: aFloat [ 
 	loadfactor := aFloat.
 	self ensureCapacity: (self capacity / self loadfactor) asInteger.
 ]
 
-{ #category : #copying }
+{ #category : 'copying' }
 CTHashTable >> postCopy [
 	super postCopy.
 	table := table collect: [ :each |
 		each copy ]
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 CTHashTable >> printElementsOn: aStream [
 	aStream nextPut: $(.
 	self keysSortedSafely do:
@@ -359,7 +361,7 @@ CTHashTable >> printElementsOn: aStream [
 	aStream nextPut: $)
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> removeItemWithKey: aKey from: anItem ifAbsent: aBlock [
 	| nextItem value |	
 	nextItem := anItem next.
@@ -378,12 +380,12 @@ CTHashTable >> removeItemWithKey: aKey from: anItem ifAbsent: aBlock [
 	
 ]
 
-{ #category : #removing }
+{ #category : 'removing' }
 CTHashTable >> removeKey: aKey [
 	^self removeKey: aKey ifAbsent: [ self errorKeyNotFound ]
 ]
 
-{ #category : #removing }
+{ #category : 'removing' }
 CTHashTable >> removeKey: aKey ifAbsent: aBlock [
 	| index item value |
 	index := self computeIndex: aKey.
@@ -402,7 +404,7 @@ CTHashTable >> removeKey: aKey ifAbsent: aBlock [
 					self removeItemWithKey: aKey from: item ifAbsent: aBlock ] ].
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> select: aBlock [ 
 	"Evaluate aBlock with each of my values as the argument. Collect into a
 	new dictionary, only those associations for which aBlock evaluates to
@@ -416,32 +418,32 @@ CTHashTable >> select: aBlock [
 	^newCollection
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> setLoadfactor: aFloat [ 
 	loadfactor := aFloat
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> size [
 	^size
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> size: anInteger [
 	size := anInteger
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> table [
 	^table
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> table: anObject [
 	table := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTHashTable >> values [
 	"Answer a Collection containing the receiver's values."
 	| out |
@@ -450,13 +452,13 @@ CTHashTable >> values [
 	^ out contents
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 CTHashTable >> valuesDo: aBlock [
 	self keysAndValuesDo: [ :key :value |
 		aBlock value: value ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 CTHashTable >> withTable: anArray [
 	"private -- for use only in copy"
 	table := anArray

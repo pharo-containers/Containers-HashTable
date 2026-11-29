@@ -3,16 +3,18 @@ I defined a couple of methods to test speed of the implementation.
 See `self new testClasses` and `self new testObjects`
 "
 Class {
-	#name : #CTDictionarySpeedTest,
-	#superclass : #Object,
+	#name : 'CTDictionarySpeedTest',
+	#superclass : 'Object',
 	#instVars : [
 		'stepsize',
 		'testsize'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #finding }
+{ #category : 'finding' }
 CTDictionarySpeedTest class >> findBigOnes [
 	"self findBigOnes"
 	^(Set allSubclasses
@@ -22,7 +24,7 @@ CTDictionarySpeedTest class >> findBigOnes [
 				select: [ :each | each size > 4000 ] ]
 ]
 
-{ #category : #replacing }
+{ #category : 'replacing' }
 CTDictionarySpeedTest class >> replaceBigs: aClass with: anOtherClass [
 	"self replaceBigs: WeakSet with: WeakHashSet"
 	| new |
@@ -32,7 +34,7 @@ CTDictionarySpeedTest class >> replaceBigs: aClass with: anOtherClass [
 		new become: each ].
 ]
 
-{ #category : #finding }
+{ #category : 'finding' }
 CTDictionarySpeedTest class >> replaceMCInstances [
 	"self replaceMCInstances"
 	| oldSet newSet newSize oldSize |
@@ -45,7 +47,7 @@ CTDictionarySpeedTest class >> replaceMCInstances [
 	 MCDefinition classPool at: #Instances put: newSet."
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest class >> testClass: aClass [
 	| step test ord |
 	step := 100.
@@ -64,13 +66,13 @@ CTDictionarySpeedTest class >> testClass: aClass [
 		Transcript cr ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest class >> testClasses [
 	"DictionarySpeedTest testClasses"
 	self new testClasses
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest class >> testDictonary [
 	| step test ord |
 	step := 100.
@@ -89,13 +91,13 @@ CTDictionarySpeedTest class >> testDictonary [
 		Transcript cr ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest class >> testObjects [
 	"DictionarySpeedTest testObjects"
 	self new testObjects
 ]
 
-{ #category : #finding }
+{ #category : 'finding' }
 CTDictionarySpeedTest class >> testSizes: oldSet [
 	"self testSizes: (MCDefinition classPool at: #Instances)"
 	"self testSizes: (Symbol classPool at: #SymbolTable)"
@@ -105,24 +107,24 @@ CTDictionarySpeedTest class >> testSizes: oldSet [
 	self inform: ' old size: ' , oldSize asString , ' new size: ' , newSize asString , ' '.
 ]
 
-{ #category : #utility }
+{ #category : 'utility' }
 CTDictionarySpeedTest >> asSelector: aClass [
 	^ ( 'test' , aClass name, '0n:' ) asSymbol
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> dictionaryClassesUnderTest [
 	^ { Dictionary .  IdentityDictionary . CTHashTable . CTIdentityHashTable }
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 CTDictionarySpeedTest >> initialize [
 	super initialize.
 	self stepSize: 100.
 	self testSize: 10000.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> objectClassesUnderTest [
 	^Array
 		with: Object
@@ -132,17 +134,17 @@ CTDictionarySpeedTest >> objectClassesUnderTest [
 		with: RandomObject"
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> stepSize [
 	^stepsize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> stepSize: anObject [
 	stepsize := anObject
 ]
 
-{ #category : #utility }
+{ #category : 'utility' }
 CTDictionarySpeedTest >> test: aCollectionOfClasses [
 	"self new testClasses"
 	aCollectionOfClasses do: [ :each |
@@ -153,14 +155,14 @@ CTDictionarySpeedTest >> test: aCollectionOfClasses [
 	
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest >> testClasses [
 	"self new testClasses"
 	
 	self test: self dictionaryClassesUnderTest 
 ]
 
-{ #category : #utility }
+{ #category : 'utility' }
 CTDictionarySpeedTest >> testDictionary: aDictionaryClass of: anObjectClass on: aStream [ 
 	| test ord |
 	test := aDictionaryClass new.
@@ -179,7 +181,7 @@ CTDictionarySpeedTest >> testDictionary: aDictionaryClass of: anObjectClass on: 
 		aStream cr ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTDictionarySpeedTest >> testObjects [
 	"self new testObjects"
 	| stream |
@@ -191,12 +193,12 @@ CTDictionarySpeedTest >> testObjects [
 	Transcript show: 'done' ; cr.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> testSize [
 	^testsize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTDictionarySpeedTest >> testSize: anObject [
 	testsize := anObject
 ]

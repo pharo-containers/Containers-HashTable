@@ -1,19 +1,21 @@
 Class {
-	#name : #CTIdentityHashBagTest,
-	#superclass : #TestCase,
+	#name : 'CTIdentityHashBagTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'bag'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTIdentityHashBagTest >> setUp [
 	super setUp.
 	bag := CTIdentityHashBag new.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashBagTest >> testAdd [
 	| first second |
 	first := String newFrom: 'key'.
@@ -30,7 +32,7 @@ CTIdentityHashBagTest >> testAdd [
 	self assert: ((bag occurrencesOf: second) = 3)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashBagTest >> testAddWithOccurrances [
 	| first second |
 	first := String newFrom: 'key'.
@@ -42,7 +44,7 @@ CTIdentityHashBagTest >> testAddWithOccurrances [
 	self assert: ((bag occurrencesOf: first) = 2)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashBagTest >> testRemove [
 	| first second |
 	first := String newFrom: 'key'.

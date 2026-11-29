@@ -1,19 +1,21 @@
 Class {
-	#name : #CTHashBagTest,
-	#superclass : #TestCase,
+	#name : 'CTHashBagTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'bag'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTHashBagTest >> setUp [
 	super setUp.
 	bag := CTHashBag new.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashBagTest >> testAdd [
 	bag add: 1.
 	bag add: 1.
@@ -21,14 +23,14 @@ CTHashBagTest >> testAdd [
 	self assert: ((bag occurrencesOf: 1) = 2)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashBagTest >> testAddWithOccurrances [
 	bag add: 1 withOccurrences: 2.
 	
 	self assert: ((bag occurrencesOf: 1) = 2)
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashBagTest >> testCopy [
 	| copy |
 	bag add: 1.
@@ -43,7 +45,7 @@ CTHashBagTest >> testCopy [
 	self assert: ((copy occurrencesOf: 1) = 0).
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTHashBagTest >> testRemove [
 	bag add: 1 withOccurrences: 2.
 	bag remove: 1.

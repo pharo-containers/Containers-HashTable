@@ -1,16 +1,18 @@
 Class {
-	#name : #CTTableItem,
-	#superclass : #Object,
+	#name : 'CTTableItem',
+	#superclass : 'Object',
 	#instVars : [
 		'key',
 		'value',
 		'keyHash',
 		'next'
 	],
-	#category : #'Containers-HashTable-Hash'
+	#category : 'Containers-HashTable-Hash',
+	#package : 'Containers-HashTable',
+	#tag : 'Hash'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTTableItem class >> key: aKey value: aValue [
 	^self new
 		key: aKey;
@@ -18,7 +20,7 @@ CTTableItem class >> key: aKey value: aValue [
 		yourself.
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CTTableItem class >> key: aKey value: aValue next: anItem [
 	^self new
 		key: aKey;
@@ -27,44 +29,44 @@ CTTableItem class >> key: aKey value: aValue next: anItem [
 		yourself.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> key [
 	^key
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> key: anObject [
 	key := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> keyHash [
 	^keyHash
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> keyHash: anIngeter [ 
 	keyHash := anIngeter
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> next [
 	^next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> next: anObject [
 	next := anObject
 ]
 
-{ #category : #copying }
+{ #category : 'copying' }
 CTTableItem >> postCopy [
 	super postCopy.
 	next isNil ifFalse: [
 		next := next copy ]
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 CTTableItem >> printOn: aStream [
 	super printOn: aStream.
 	aStream
@@ -74,7 +76,7 @@ CTTableItem >> printOn: aStream [
 		nextPutAll: self value asString.
 ]
 
-{ #category : #public }
+{ #category : 'public' }
 CTTableItem >> setAsNil [
 	self next: nil.
 	self key: nil.
@@ -82,12 +84,12 @@ CTTableItem >> setAsNil [
 	self value: nil.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> value [
 	^value
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CTTableItem >> value: anObject [
 	value := anObject
 ]

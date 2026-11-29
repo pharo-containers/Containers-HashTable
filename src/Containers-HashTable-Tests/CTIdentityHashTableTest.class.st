@@ -1,21 +1,23 @@
 Class {
-	#name : #CTIdentityHashTableTest,
-	#superclass : #TestCase,
+	#name : 'CTIdentityHashTableTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'table',
 		'testsize'
 	],
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTIdentityHashTableTest >> setUp [
 	super setUp.
 	table := CTIdentityHashTable new.
 	testsize := 100.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashTableTest >> testAddAndModifyString [
 	| key value |
 	key := String newFrom: 'testme!'.
@@ -30,7 +32,7 @@ CTIdentityHashTableTest >> testAddAndModifyString [
 	
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashTableTest >> testAddEqualStrings [
 	| key1 key2 value1 value2 |
 	key1 := String newFrom: 'testme!'.
@@ -50,7 +52,7 @@ CTIdentityHashTableTest >> testAddEqualStrings [
 	
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashTableTest >> testAddSymbol [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.
@@ -59,7 +61,7 @@ CTIdentityHashTableTest >> testAddSymbol [
 		self assert: (table at: each asString asSymbol ) = each ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTIdentityHashTableTest >> testRemoveSymbol [
 	0 to: testsize do: [ :each |
 		self assert: table size = each.

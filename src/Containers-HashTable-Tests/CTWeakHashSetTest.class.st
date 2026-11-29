@@ -1,16 +1,18 @@
 Class {
-	#name : #CTWeakHashSetTest,
-	#superclass : #CTHashSetTest,
-	#category : #'Containers-HashTable-Tests-SUnit'
+	#name : 'CTWeakHashSetTest',
+	#superclass : 'CTHashSetTest',
+	#category : 'Containers-HashTable-Tests-SUnit',
+	#package : 'Containers-HashTable-Tests',
+	#tag : 'SUnit'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 CTWeakHashSetTest >> setUp [
 	super setUp.
 	set := CTWeakHashSet new
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 CTWeakHashSetTest >> testWeakInstance [
 	| createBlock string |
 	createBlock := [(String new: 3)
