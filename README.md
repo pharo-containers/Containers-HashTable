@@ -1,13 +1,8 @@
 # Containers-HashTable
 
-<a href="https://www.pharo.org">
-    <img alt="Pharo" src="https://img.shields.io/static/v1?style=for-the-badge&message=Pharo&color=3297d4&logo=Harbor&logoColor=FFFFFF&label=" />
-</a>
-
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://img.shields.io/badge/license-MIT-blue.svg)
-![https://github.com/pharo-containers/Containers-HashTable/workflows/matrix/badge.svg](https://github.com/pharo-containers/Containers-HashTable/workflows/matrix/badge.svg)
-![https://github.com/pharo-containers/Containers-HashTable/workflows/currentStablePharo/badge.svg](https://github.com/pharo-containers/Containers-HashTable/workflows/currentStablePharo/badge.svg)
-[![Coverage Status](https://coveralls.io/repos/github/pharo-containers/Containers-HashTable/badge.svg?branch=master)](https://coveralls.io/github/pharo-containers/Containers-HashTable?branch=master) 
+[![CI](https://github.com/pharo-containers/Containers-HashTable/actions/workflows/CI.yml/badge.svg)](https://github.com/pharo-containers/Containers-HashTable/actions/workflows/CI.yml)
+![Pharo](https://img.shields.io/badge/Pharo-13%20%7C%2014%20%7C%2015-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 This package is part of the Containers project: This project is to collect, clean, 
 test and document alternate collection datastructures. Each package is modular so that users 
@@ -18,7 +13,7 @@ can only load the collection they need without 100 of related collections.
 ```
 Metacello new
   baseline: 'ContainersHashTable';
-  repository: 'github://pharo-containers/Containers-HashTable/src';
+  repository: 'github://pharo-containers/Containers-HashTable:v1.0.0/';
   load.
 ```
 
@@ -26,8 +21,8 @@ Metacello new
 
 ```
   spec 
-    baseline: ''ContainersHashTable' 
-    with: [ spec repository: 'github://pharo-containers/Containers-HashTable/src' ].
+    baseline: 'ContainersHashTable' 
+    with: [ spec repository: 'github://pharo-containers/Containers-HashTable:v1.0.0/' ].
   ```
 
 ----
